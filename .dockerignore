@@ -1,0 +1,14 @@
+# Ignore everything by default, then whitelist what we need
+**
+
+# --- Whitelist ---
+!requirements.txt
+!Dockerfile
+!app/
+!app/**
+
+# Always exclude these even inside app/
+app/**/__pycache__
+app/**/*.pyc
+app/**/*.pyo
+app/**/.pytest_cache

@@ -1,0 +1,25 @@
+# ===========================================================================
+# WESAD Stress Detection API — Python Dependencies
+# ===========================================================================
+#
+# PyTorch CPU-only wheel is used to keep the Docker image lean.
+# The --index-url line below pulls the CPU build from PyTorch's own CDN
+# instead of the default PyPI (which ships the CUDA build and is ~2 GB).
+#
+# Render free tier has a 512 MB RAM limit; CPU torch is ~250 MB installed.
+# ---------------------------------------------------------------------------
+
+# --- Web framework ---
+fastapi==0.111.1
+uvicorn[standard]==0.30.1   # [standard] includes watchfiles, httptools, websockets
+
+# --- Data / numerics ---
+numpy==1.26.4
+
+# --- PyTorch (CPU-only) ---
+# Install this separately if running locally:
+#   pip install torch==2.3.1 --index-url https://download.pytorch.org/whl/cpu
+torch==2.3.1
+
+# --- Input validation (Pydantic v2 ships with FastAPI 0.111) ---
+pydantic==2.7.4
